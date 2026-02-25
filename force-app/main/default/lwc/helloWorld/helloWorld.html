@@ -1,0 +1,82 @@
+<template>
+    <div class="wrapper">
+        <lightning-card>
+
+            <div class="slds-p-around_large slds-text-align_center">
+
+                <div class="time slds-text-heading_large">
+                    {time}
+                </div>
+
+                <div class="greeting slds-text-title_caps slds-m-bottom_large">
+                    {greeting}
+                </div>
+
+                <div class="slds-text-heading_medium slds-m-bottom_medium">
+                    What is your main focus for Today?
+                </div>
+
+                <lightning-layout vertical-align="center">
+
+                    <lightning-layout-item flexibility="grow">
+                        <lightning-input
+                            type="text"
+                            value={todoInput}
+                            onchange={handleInputChange}
+                            variant="label-hidden"
+                            placeholder="Add a new task...">
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item class="slds-m-left_small">
+                        <lightning-button-icon
+                            icon-name="utility:add"
+                            alternative-text="Add"
+                            variant="brand"
+                            onclick={handleAddTodo}>
+                        </lightning-button-icon>
+                    </lightning-layout-item>
+
+                </lightning-layout>
+
+            </div>
+
+            <div class="slds-p-around_medium">
+
+                <template if:true={todos}>
+
+                    <!-- Upcoming -->
+                    <div class="slds-text-heading_small slds-m-vertical_small">
+                        Upcoming Tasks
+                    </div>
+
+                    <template for:each={upcomingTasks} for:item="todo">
+                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate}>     
+           
+                        </c-todo-item>  
+ </template>
+
+                    <!-- Completed -->
+                    <div class="slds-text-heading_small slds-m-vertical_small">
+                        Completed Tasks
+                    </div>
+
+                    <template for:each={completedTasks} for:item="todo">
+                        
+                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate}  done={todo.done}>  
+                        </c-todo-item>   
+                    </template>
+
+                </template>
+
+                <template if:false={todos}>
+                    <div class="slds-text-body_regular slds-text-align_center">
+                        No tasks added yet.
+                    </div>
+                </template>
+
+            </div>
+
+        </lightning-card>
+    </div>
+</template>

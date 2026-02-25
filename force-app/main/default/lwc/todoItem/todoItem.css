@@ -1,0 +1,26 @@
+/* Base style for every todo */
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+/* Completed task */
+.done {
+    background-color: #e6f9ec;
+    color: #2e844a;
+    text-decoration: line-through;
+    border-left: 5px solid #2e844a;
+}
+
+/* Upcoming task */
+.upcoming {
+    background-color: #f4f6f9;
+    color: #1b1b1b;
+    border-left: 5px solid #0176d3;
+}

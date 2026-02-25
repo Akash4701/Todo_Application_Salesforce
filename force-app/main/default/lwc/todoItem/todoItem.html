@@ -1,0 +1,82 @@
+<template>
+    <div class={containerClass}>
+
+        <!-- VIEW MODE -->
+        <template if:false={isEditMode}>
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+
+                <!-- LEFT SECTION -->
+                <div>
+                    <div class="slds-text-heading_small">
+                        {todoName}
+                    </div>
+
+                    <div class="slds-text-body_small slds-text-color_weak">
+                        Created on {formattedDate}
+                    </div>
+                </div>
+
+                <!-- RIGHT SECTION (Buttons) -->
+               <!-- RIGHT SECTION (Buttons) -->
+<div class=" slds-m-left_largeslds-grid slds-grid_vertical-align-center">
+
+    <!-- Complete -->
+    <lightning-button-icon
+        icon-name={iconName}
+        variant="border-filled"
+        onclick={completeHandler}
+        title="Complete"
+        class="slds-m-right_small">
+    </lightning-button-icon>
+
+    <!-- Edit -->
+    <lightning-button-icon
+        icon-name="utility:edit"
+        variant="border-filled"
+        onclick={editHandler}
+        title="Edit"
+        class="slds-m-right_small">
+    </lightning-button-icon>
+
+    <!-- Delete -->
+    <lightning-button-icon
+        icon-name="utility:delete"
+        variant="border-filled"
+        onclick={deleteHandler}
+        title="Delete">
+    </lightning-button-icon>
+
+</div>
+            </div>
+        </template>
+
+
+        <!-- EDIT MODE -->
+        <template if:true={isEditMode}>
+            <div class="slds-grid slds-grid_vertical-align-center">
+
+                <lightning-input
+                    type="text"
+                    value={editedName}
+                    onchange={handleNameChange}
+                    class="slds-grow slds-m-right_small">
+                </lightning-input>
+
+                <lightning-button
+                    label="Save"
+                    variant="brand"
+                    onclick={updateHandler}
+                    class="slds-m-right_x-small">
+                </lightning-button>
+
+                <lightning-button
+                    label="Cancel"
+                    variant="neutral"
+                    onclick={cancelHandler}>
+                </lightning-button>
+
+            </div>
+        </template>
+
+    </div>
+</template>
