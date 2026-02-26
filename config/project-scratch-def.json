@@ -6,6 +6,9 @@
     "lightningExperienceSettings": {
       "enableS1DesktopEnabled": true
     },
+    "emailAdministrationSettings": {
+      "enableSendEmail": true
+    },
     "mobileSettings": {
       "enableS1EncryptedStoragePref2": false
     }
