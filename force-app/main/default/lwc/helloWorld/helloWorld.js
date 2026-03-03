@@ -68,6 +68,24 @@ handleInputChange(event) {
             console.error('Error loading todos', error);
         });
 }
+
+     value = 'inProgress';
+
+    get options() {
+
+        return [
+            { label: 'New', value: 'new' },
+            { label: 'In Progress', value: 'inProgress' },
+             { label: 'On Hold', value: 'onHold' },
+              { label: 'Completed', value: 'completed' },
+            { label: 'Cancelled', value: 'cancelled' },
+        ];
+
+    }
+
+    handleChange(event) {
+        this.value = event.detail.value;
+    }
     handleAddTodo(){
         
         //  you do not have access the document object directly in LWC, you need to use this.template to access the component's DOM

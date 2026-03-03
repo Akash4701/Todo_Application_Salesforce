@@ -67,7 +67,7 @@ public with sharing class TodoController {
         t.todoId=record.Id;
         t.todoName=record.Name;
         t.done=record.Done__c;
-        t.todoDate=record.CreatedDate.date();
+        t.CreatedDate=record.CreatedDate.date();
         todos.add(t);
 
        } 
@@ -78,7 +78,7 @@ public with sharing class TodoController {
         @AuraEnabled public Id todoId;
         @AuraEnabled public String todoName;
         @AuraEnabled public Boolean done;
-        @AuraEnabled public Date todoDate; 
+        @AuraEnabled public Date CreatedDate; 
     }
        
     }

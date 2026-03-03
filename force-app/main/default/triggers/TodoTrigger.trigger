@@ -1,7 +1,6 @@
 trigger TodoTrigger on Todo__c (
     after insert, 
-    after update, 
-    after delete
+    after update
 ) {
     
     if(Trigger.isAfter){
@@ -14,8 +13,6 @@ trigger TodoTrigger on Todo__c (
             TodoEmailHandler.sendEmail(Trigger.new, 'UPDATED');
         }
         
-        if(Trigger.isDelete){
-            TodoEmailHandler.sendEmail(Trigger.old, 'DELETED');
-        }
+     
     }
 }
