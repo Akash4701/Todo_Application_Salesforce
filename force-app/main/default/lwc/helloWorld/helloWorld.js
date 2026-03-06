@@ -2,7 +2,6 @@ import { LightningElement } from 'lwc';
 import addTodo from '@salesforce/apex/TodoController.addTodo';
 import getAllTodos from '@salesforce/apex/TodoController.getAllTodos';
 import Toast from 'lightning/toast';
-
 export default class HelloWorld extends LightningElement {
     time = '';
     greeting = '';
@@ -91,11 +90,15 @@ handleInputChange(event) {
         //  you do not have access the document object directly in LWC, you need to use this.template to access the component's DOM
         const inputBox=this.template.querySelector('lightning-input');
         const todoText=inputBox.value.trim();
+
+        console.log('Selected status:', this.value);
       
 
         addTodo({
+
             todoName:todoText,
-            done:false
+            done:false,
+            status:this.value
         }).then(result=>{
             console.log('Todo added successfully:', result);
               const newTodo = {

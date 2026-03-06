@@ -1,8 +1,8 @@
 public with sharing class TodoController {
     @AuraEnabled
-    public static Id addTodo(String todoName,Boolean done){
+    public static Id addTodo(String todoName,Boolean done,String status){
         try {
-            Todo__c todo = new Todo__c(Name = todoName, Done__c = done);
+            Todo__c todo = new Todo__c(Name = todoName, Done__c = done, Status__c = status);
             insert todo;
             return todo.Id;
         } catch (Exception e) {
@@ -21,10 +21,10 @@ public with sharing class TodoController {
 
     } 
     @AuraEnabled
-    public static void updateTodoName(Id todoId, String newName){
+    public static void updateTodoName(Id todoId, String newName, String status){
 
         try {
-            Todo__c todo= new Todo__c(Id=todoId,Name=newName);
+            Todo__c todo= new Todo__c(Id=todoId,Name=newName,Status__c=status);
             update todo;
 
             
@@ -43,11 +43,11 @@ public with sharing class TodoController {
 
     }
 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<Todo> getAllTodos(){
         try{
             List <Todo__c> records=[
-                SELECT Id,Name,Done__c,CreatedDate
+                SELECT Id,Name,Done__c,Status__c,CreatedDate
                 FROM Todo__c
                 WHERE CreatedDate = LAST_N_DAYS:30
                 ORDER BY CreatedDate DESC
@@ -67,6 +67,7 @@ public with sharing class TodoController {
         t.todoId=record.Id;
         t.todoName=record.Name;
         t.done=record.Done__c;
+        t.status=record.Status__c;
         t.CreatedDate=record.CreatedDate.date();
         todos.add(t);
 
@@ -79,6 +80,7 @@ public with sharing class TodoController {
         @AuraEnabled public String todoName;
         @AuraEnabled public Boolean done;
         @AuraEnabled public Date CreatedDate; 
+        @AuraEnabled public String status;
     }
        
     }

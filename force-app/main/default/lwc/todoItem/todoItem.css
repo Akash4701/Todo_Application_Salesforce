@@ -8,6 +8,7 @@
     border-radius: 6px;
     transition: all 0.3s ease;
     font-weight: 500;
+    cursor: pointer;
 }
 
 /* Completed task */
@@ -18,9 +19,23 @@
     border-left: 5px solid #2e844a;
 }
 
+/* Hover for completed task */
+.done:hover {
+    background-color: #c8f1d6;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(46, 132, 74, 0.3);
+}
+
 /* Upcoming task */
 .upcoming {
     background-color: #f4f6f9;
     color: #1b1b1b;
     border-left: 5px solid #0176d3;
+}
+
+/* Hover for upcoming task */
+.upcoming:hover {
+    background-color: #e0e5ee;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(1, 118, 211, 0.3);
 }

@@ -2,6 +2,8 @@ import { LightningElement,api,track } from 'lwc';
 import completeTodo from '@salesforce/apex/TodoController.completeTodo';
 import deleteTodo from '@salesforce/apex/TodoController.deleteTodo';
 import updateTodoName from '@salesforce/apex/TodoController.updateTodoName';
+import commentItem from 'c/commentItem';
+import addcomment from '@salesforce/apex/TodoCommentController.addComment';
 export default class TodoItem extends LightningElement {
     @api todoId;
     @api todoName;
@@ -9,7 +11,20 @@ export default class TodoItem extends LightningElement {
     @api createdDate;
     @api isEditMode=false;
     @track editedName;
+    @api status;
+    
+ async handleClick() {
+    const result =  await commentItem.open({
 
+      // `label` is not included here in this example.
+      // it is set on lightning-modal-header instead
+    todoId:this.todoId,
+      content: "Passed into content api",
+    });
+    // if modal closed with X button, promise returns result = 'undefined'
+    // if modal closed with OK button, promise returns result = 'okay'
+    console.log(result);
+  }
     get containerClass(){
         return this.done?'todo-item done':'todo-item upcoming';
     }
@@ -48,7 +63,8 @@ export default class TodoItem extends LightningElement {
     updateHandler(){
         updateTodoName({
             todoId:this.todoId,
-            newName:this.editedName
+            newName:this.editedName,
+            status:this.status
         }).then(result=>{
             console.log('Todo updated successfully:', result);
             this.isEditMode=false;

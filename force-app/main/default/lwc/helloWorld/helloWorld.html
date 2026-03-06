@@ -59,7 +59,7 @@
                     </div>
 
                     <template for:each={upcomingTasks} for:item="todo">
-                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate}>     
+                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate} status={todo.status}>     
            
                         </c-todo-item>  
  </template>
@@ -71,7 +71,7 @@
 
                     <template for:each={completedTasks} for:item="todo">
                         
-                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate}  done={todo.done}>  
+                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate} status={todo.status} done={todo.done}>  
                         </c-todo-item>   
                     </template>
 

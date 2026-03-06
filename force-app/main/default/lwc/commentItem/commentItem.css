@@ -1,0 +1,28 @@
+.comment-input-container{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.comment-card{
+    background:#f4f6f9;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.comment-text{
+    font-size:14px;
+    font-weight:500;
+}
+
+.comment-date{
+    font-size:11px;
+    color:gray;
+    margin-top:5px;
+}
+
+.no-comments{
+    text-align:center;
+    color:gray;
+}

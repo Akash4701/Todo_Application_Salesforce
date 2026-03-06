@@ -1,60 +1,76 @@
 <template>
     <div class={containerClass}>
 
-        <!-- VIEW MODE -->
+        <!-- ================= VIEW MODE ================= -->
         <template if:false={isEditMode}>
             <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
 
                 <!-- LEFT SECTION -->
                 <div>
+                    <!-- Todo Name -->
                     <div class="slds-text-heading_small">
                         {todoName}
                     </div>
 
+                    <!-- Created Date -->
                     <div class="slds-text-body_small slds-text-color_weak">
                         Created on {formattedDate}
+                    </div>
+
+                    <!-- ✅ Status Text -->
+                    <div class="slds-text-body_small slds-m-top_x-small">
+                        Status: 
+                        <span class="slds-text-title_bold">
+                            {status}
+                        </span>
                     </div>
                 </div>
 
                 <!-- RIGHT SECTION (Buttons) -->
-               <!-- RIGHT SECTION (Buttons) -->
-<div class=" slds-m-left_largeslds-grid slds-grid_vertical-align-center">
+                <div class="slds-grid slds-grid_vertical-align-center slds-m-left_large">
 
-    <!-- Complete -->
-    <lightning-button-icon
-        icon-name={iconName}
-        variant="border-filled"
-        onclick={completeHandler}
-        title="Complete"
-        class="slds-m-right_small">
-    </lightning-button-icon>
+                    <!-- Complete -->
+                    <lightning-button-icon
+                        icon-name={iconName}
+                        variant="border-filled"
+                        onclick={completeHandler}
+                        title="Complete"
+                        class="slds-m-right_small">
+                    </lightning-button-icon>
 
-    <!-- Edit -->
-    <lightning-button-icon
-        icon-name="utility:edit"
-        variant="border-filled"
-        onclick={editHandler}
-        title="Edit"
-        class="slds-m-right_small">
-    </lightning-button-icon>
+                    <!-- Edit -->
+                    <lightning-button-icon
+                        icon-name="utility:edit"
+                        variant="border-filled"
+                        onclick={editHandler}
+                        title="Edit"
+                        class="slds-m-right_small">
+                    </lightning-button-icon>
 
-    <!-- Delete -->
-    <lightning-button-icon
-        icon-name="utility:delete"
-        variant="border-filled"
-        onclick={deleteHandler}
-        title="Delete">
-    </lightning-button-icon>
+                    <!-- Delete -->
+                    <lightning-button-icon
+                        icon-name="utility:delete"
+                        variant="border-filled"
+                        onclick={deleteHandler}
+                        title="Delete">
+                    </lightning-button-icon>
+                    <lightning-button
+        onclick={handleClick}
+        aria-haspopup="dialog"
+        label="Open My Modal">
+    </lightning-button>
+    <p>Result: {result}</p>
 
-</div>
+                </div>
             </div>
         </template>
 
 
-        <!-- EDIT MODE -->
+        <!-- ================= EDIT MODE ================= -->
         <template if:true={isEditMode}>
             <div class="slds-grid slds-grid_vertical-align-center">
 
+                <!-- Name Input -->
                 <lightning-input
                     type="text"
                     value={editedName}
@@ -62,6 +78,18 @@
                     class="slds-grow slds-m-right_small">
                 </lightning-input>
 
+                <!-- Status Dropdown -->
+                <lightning-combobox
+                    name="progress"
+                    value={value}
+                    placeholder="Status"
+                    options={options}
+                    onchange={handleChange}
+                    variant="label-hidden"
+                    class="slds-m-right_small">
+                </lightning-combobox>
+
+                <!-- Save -->
                 <lightning-button
                     label="Save"
                     variant="brand"
@@ -69,6 +97,7 @@
                     class="slds-m-right_x-small">
                 </lightning-button>
 
+                <!-- Cancel -->
                 <lightning-button
                     label="Cancel"
                     variant="neutral"
