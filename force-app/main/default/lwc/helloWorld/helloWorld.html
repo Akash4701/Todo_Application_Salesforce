@@ -4,10 +4,12 @@
 
             <div class="slds-p-around_large slds-text-align_center">
 
+                <!-- Time -->
                 <div class="time slds-text-heading_large">
                     {time}
                 </div>
 
+                <!-- Greeting -->
                 <div class="greeting slds-text-title_caps slds-m-bottom_large">
                     {greeting}
                 </div>
@@ -16,39 +18,50 @@
                     What is your main focus for Today?
                 </div>
 
-               <div class="input-row">
+                <!-- Input Section -->
+                <div class="slds-grid slds-wrap slds-gutters input-row">
 
-    <lightning-input
-        type="text"
-        value={todoInput}
-        onchange={handleInputChange}
-        variant="label-hidden"
-        placeholder="Add a new task..."
-        class="task-input">
-    </lightning-input>
+                    <!-- Task Input -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                        <lightning-input
+                            type="text"
+                            value={todoInput}
+                            onchange={handleInputChange}
+                            variant="label-hidden"
+                            placeholder="Add a new task..."
+                            class="task-input">
+                        </lightning-input>
+                    </div>
 
-    <lightning-combobox
-        name="progress"
-        value={value}
-        placeholder="Status"
-        options={options}
-        onchange={handleChange}
-        variant="label-hidden"
-        class="task-status">
-    </lightning-combobox>
+                    <!-- Status -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                        <lightning-combobox
+                            name="progress"
+                            value={value}
+                            placeholder="Status"
+                            options={options}
+                            onchange={handleChange}
+                            variant="label-hidden"
+                            class="task-status">
+                        </lightning-combobox>
+                    </div>
 
-    <lightning-button-icon
-        icon-name="utility:add"
-        alternative-text="Add"
-        variant="brand"
-        onclick={handleAddTodo}
-        class="task-add">
-    </lightning-button-icon>
+                    <!-- Add Button -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12 slds-text-align_center">
+                        <lightning-button-icon
+                            icon-name="utility:add"
+                            alternative-text="Add"
+                            variant="brand"
+                            onclick={handleAddTodo}
+                            class="task-add">
+                        </lightning-button-icon>
+                    </div>
 
-</div>
+                </div>
 
             </div>
 
+            <!-- Todo List -->
             <div class="slds-p-around_medium">
 
                 <template if:true={todos}>
@@ -59,10 +72,14 @@
                     </div>
 
                     <template for:each={upcomingTasks} for:item="todo">
-                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate} status={todo.status}>     
-           
-                        </c-todo-item>  
- </template>
+                        <c-todo-item
+                            key={todo.todoId}
+                            todo-id={todo.todoId}
+                            todo-name={todo.todoName}
+                            created-date={todo.CreatedDate}
+                            status={todo.status}>
+                        </c-todo-item>
+                    </template>
 
                     <!-- Completed -->
                     <div class="slds-text-heading_small slds-m-vertical_small">
@@ -70,9 +87,14 @@
                     </div>
 
                     <template for:each={completedTasks} for:item="todo">
-                        
-                        <c-todo-item key={todo.todoId} todo-id={todo.todoId} todo-name={todo.todoName} created-date={todo.CreatedDate} status={todo.status} done={todo.done}>  
-                        </c-todo-item>   
+                        <c-todo-item
+                            key={todo.todoId}
+                            todo-id={todo.todoId}
+                            todo-name={todo.todoName}
+                            created-date={todo.CreatedDate}
+                            status={todo.status}
+                            done={todo.done}>
+                        </c-todo-item>
                     </template>
 
                 </template>

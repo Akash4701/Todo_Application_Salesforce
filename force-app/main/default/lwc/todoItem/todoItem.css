@@ -10,6 +10,30 @@
     font-weight: 500;
     cursor: pointer;
 }
+.buttons-wrapper{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.icon-buttons{
+    display:flex;
+    gap:8px;
+}
+
+/* Mobile layout */
+@media (max-width:600px){
+
+    .buttons-wrapper{
+        flex-direction:column;
+        align-items:flex-end;
+    }
+
+    .comment-button{
+        width:100%;
+    }
+
+}
 
 /* Completed task */
 .done {
@@ -39,3 +63,4 @@
     transform: translateY(-3px);
     box-shadow: 0 4px 10px rgba(1, 118, 211, 0.3);
 }
+

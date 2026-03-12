@@ -1,9 +1,6 @@
 trigger TodoTrigger on Todo__c (
     // after insert, 
     after update
-    
-
-
 ) {
     
     if(Trigger.isAfter){

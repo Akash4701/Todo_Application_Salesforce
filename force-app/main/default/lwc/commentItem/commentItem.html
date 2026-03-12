@@ -1,51 +1,71 @@
 <template>
+
     <lightning-modal-header label="All Comments"></lightning-modal-header>
-
-    <!-- Add Comment Section -->
-    <div class="comment-input-container">
-        <lightning-input
-            type="text"
-            value={commentInput}
-            onchange={handleCommentInputChange}
-            variant="label-hidden"
-            placeholder="Write a comment..."
-            class="comment-input">
-        </lightning-input>
-
-        <lightning-button-icon
-            icon-name="utility:add"
-            alternative-text="Add"
-            variant="brand"
-            onclick={handleAddComment}>
-        </lightning-button-icon>
-    </div>
 
     <lightning-modal-body>
 
+        <!-- Comment Input -->
+        <div class="slds-grid slds-wrap slds-m-bottom_medium comment-box">
+
+            <div class="slds-col slds-size_10-of-12">
+                <lightning-input
+                    type="text"
+                    value={commentInput}
+                    onchange={handleCommentInputChange}
+                    variant="label-hidden"
+                    placeholder="Write a comment..."
+                    class="comment-input">
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_2-of-12 slds-text-align_right">
+                <lightning-button-icon
+                    icon-name="utility:add"
+                    alternative-text="Add Comment"
+                    variant="brand"
+                    onclick={handleAddComment}>
+                </lightning-button-icon>
+            </div>
+
+        </div>
+
         <!-- Comment List -->
-        <template if:true={comments}>
-            <template for:each={comments} for:item="comment">
-                <div key={comment.Id} class="comment-card">
+        <div class="comments-wrapper">
 
-                    <div class="comment-text">
-                        {comment.comment__c}
+            <template if:true={comments}>
+                <template for:each={comments} for:item="comment">
+
+                    <div key={comment.Id}
+                        class="slds-box slds-m-bottom_small comment-card">
+
+                        <div class="comment-text">
+                            {comment.comment__c}
+                        </div>
+
+                        <div class="comment-date slds-text-color_weak">
+                            {comment.CreatedDate}
+                        </div>
+
                     </div>
 
-                    <div class="comment-date">
-                        {comment.CreatedDate}
-                    </div>
-
-                </div>
+                </template>
             </template>
-        </template>
 
-        <template if:false={comments}>
-            <p class="no-comments">No comments yet</p>
-        </template>
+            <template if:false={comments}>
+                <p class="no-comments slds-text-align_center">
+                    No comments yet
+                </p>
+            </template>
+
+        </div>
 
     </lightning-modal-body>
 
     <lightning-modal-footer>
-        <lightning-button label="Close" onclick={handleOkay}></lightning-button>
+        <lightning-button
+            label="Close"
+            onclick={handleOkay}>
+        </lightning-button>
     </lightning-modal-footer>
+
 </template>

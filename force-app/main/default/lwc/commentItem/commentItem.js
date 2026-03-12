@@ -18,6 +18,8 @@ export default class CommentItem extends LightningModal {
         this.wiredCommentsResult = result;
 
         if(result.data){
+            console.log('Comments:', result.data);
+
             this.comments = result.data;
         }
         else if(result.error){

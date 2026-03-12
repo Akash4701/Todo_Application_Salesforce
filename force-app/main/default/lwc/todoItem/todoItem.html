@@ -5,9 +5,9 @@
         <template if:false={isEditMode}>
             <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
 
-                <!-- LEFT SECTION -->
+                
                 <div>
-                    <!-- Todo Name -->
+                   
                     <div class="slds-text-heading_small">
                         {todoName}
                     </div>
@@ -17,9 +17,9 @@
                         Created on {formattedDate}
                     </div>
 
-                    <!-- ✅ Status Text -->
+                    
                     <div class="slds-text-body_small slds-m-top_x-small">
-                        Status: 
+                        Status:
                         <span class="slds-text-title_bold">
                             {status}
                         </span>
@@ -27,41 +27,39 @@
                 </div>
 
                 <!-- RIGHT SECTION (Buttons) -->
-                <div class="slds-grid slds-grid_vertical-align-center slds-m-left_large">
+             
+<div class="buttons-wrapper">
 
-                    <!-- Complete -->
-                    <lightning-button-icon
-                        icon-name={iconName}
-                        variant="border-filled"
-                        onclick={completeHandler}
-                        title="Complete"
-                        class="slds-m-right_small">
-                    </lightning-button-icon>
+    <div class="icon-buttons">
+        <lightning-button-icon
+            icon-name={iconName}
+            variant="border-filled"
+            onclick={completeHandler}
+            title="Complete">
+        </lightning-button-icon>
 
-                    <!-- Edit -->
-                    <lightning-button-icon
-                        icon-name="utility:edit"
-                        variant="border-filled"
-                        onclick={editHandler}
-                        title="Edit"
-                        class="slds-m-right_small">
-                    </lightning-button-icon>
+        <lightning-button-icon
+            icon-name="utility:edit"
+            variant="border-filled"
+            onclick={editHandler}
+            title="Edit">
+        </lightning-button-icon>
 
-                    <!-- Delete -->
-                    <lightning-button-icon
-                        icon-name="utility:delete"
-                        variant="border-filled"
-                        onclick={deleteHandler}
-                        title="Delete">
-                    </lightning-button-icon>
-                    <lightning-button
-        onclick={handleClick}
-        aria-haspopup="dialog"
-        label="Open My Modal">
-    </lightning-button>
-    <p>Result: {result}</p>
+        <lightning-button-icon
+            icon-name="utility:delete"
+            variant="border-filled"
+            onclick={deleteHandler}
+            title="Delete">
+        </lightning-button-icon>
+    </div>
 
-                </div>
+   <lightning-button
+    icon-name="utility:chat"
+    variant="neutral"
+    label="Comments">
+</lightning-button>
+
+</div>
             </div>
         </template>
 
@@ -71,37 +69,21 @@
             <div class="slds-grid slds-grid_vertical-align-center">
 
                 <!-- Name Input -->
-                <lightning-input
-                    type="text"
-                    value={editedName}
-                    onchange={handleNameChange}
+                <lightning-input type="text" value={editedName} onchange={handleNameChange}
                     class="slds-grow slds-m-right_small">
                 </lightning-input>
 
                 <!-- Status Dropdown -->
-                <lightning-combobox
-                    name="progress"
-                    value={value}
-                    placeholder="Status"
-                    options={options}
-                    onchange={handleChange}
-                    variant="label-hidden"
-                    class="slds-m-right_small">
+                <lightning-combobox name="progress" value={value} placeholder="Status" options={options}
+                    onchange={handleChange} variant="label-hidden" class="slds-m-right_small">
                 </lightning-combobox>
 
                 <!-- Save -->
-                <lightning-button
-                    label="Save"
-                    variant="brand"
-                    onclick={updateHandler}
-                    class="slds-m-right_x-small">
+                <lightning-button label="Save" variant="brand" onclick={updateHandler} class="slds-m-right_x-small">
                 </lightning-button>
 
                 <!-- Cancel -->
-                <lightning-button
-                    label="Cancel"
-                    variant="neutral"
-                    onclick={cancelHandler}>
+                <lightning-button label="Cancel" variant="neutral" onclick={cancelHandler}>
                 </lightning-button>
 
             </div>

@@ -1,28 +1,47 @@
-.comment-input-container{
+.comment-box{
     display:flex;
-    gap:10px;
-    margin-bottom:15px;
+    align-items:center;
+    gap:8px;
 }
 
+/* Input takes full width */
+.comment-input{
+    width:100%;
+}
+
+/* Comment card */
 .comment-card{
-    background:#f4f6f9;
-    padding:10px;
     border-radius:8px;
-    margin-bottom:10px;
+    background:#f3f3f3;
 }
 
+/* Comment text */
 .comment-text{
     font-size:14px;
-    font-weight:500;
+    word-wrap:break-word;
 }
 
+/* Date styling */
 .comment-date{
     font-size:11px;
-    color:gray;
     margin-top:5px;
+    text-align:right;
 }
 
-.no-comments{
-    text-align:center;
-    color:gray;
+/* Mobile adjustments */
+@media (max-width:600px){
+
+    .comment-box{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .send-btn{
+        width:100%;
+    }
+
+    .comment-date{
+        text-align:left;
+    }
+
 }

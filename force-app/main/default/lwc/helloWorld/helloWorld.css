@@ -1,36 +1,36 @@
-.greeting {
-    font-size: 24px;
-    font-weight: bold;
-    color: #333;
+.wrapper{
+    max-width:900px;
+    margin:auto;
 }
 
-.time {
-    font-size: 18px;
-    font-weight: 400;
-    color: #666;
-}  
-.container {
-    height: 100vh;
-}
-.input-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 700px;
-    margin: 0 auto;
+/* time styling */
+.time{
+    font-weight:600;
 }
 
-.task-input {
-    flex: 2;
+/* greeting */
+.greeting{
+    color:#706e6b;
 }
 
-.task-status {
-    flex: 1;
-    min-width: 150px;
+/* input spacing */
+.input-row{
+    align-items:center;
 }
 
-.task-add {
-    flex-shrink: 0;
+/* mobile improvement */
+@media (max-width:600px){
+
+    .wrapper{
+        padding:10px;
+    }
+
+    .time{
+        font-size:24px;
+    }
+
+    .input-row{
+        gap:10px;
+    }
+
 }
-
-
